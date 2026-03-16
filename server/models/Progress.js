@@ -1,0 +1,45 @@
+import mongoose from 'mongoose';
+
+const progressSchema = new mongoose.Schema({
+  userId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'User',
+    required: true
+  },
+  lessonId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Lesson',
+    required: true
+  },
+  completed: {
+    type: Boolean,
+    default: false
+  },
+  completedAt: {
+    type: Date,
+    default: null
+  },
+  score: {
+    type: Number,
+    default: 0
+  },
+  quizAnswers: [{
+    questionIndex: Number,
+    selectedAnswer: Number,
+    isCorrect: Boolean
+  }],
+  timeSpent: {
+    type: Number, // in seconds
+    default: 0
+  }
+}, {
+  timestamps: true
+});
+
+// Unique constraint: one progress per user per lesson
+progressSchema.index({ userId: 1, lessonId: 1 }, { unique: true });
+
+const Progress = mongoose.model('Progress', progressSchema);
+
+export default Progress;
+
